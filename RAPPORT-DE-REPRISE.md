@@ -166,7 +166,7 @@ Une reprise honnête dit aussi ce qu'elle laisse en l'état. La tentation du pre
 
 Les quatre corrections sont regroupées dans une pull request ouverte vers le dépôt d'origine, vérifiable par n'importe qui :
 
-**→ https://github.com/opensupports/opensupports/pull/1327**
+**→ https://github.com/opensupports/opensupports/pull/1328**
 
 Le dépôt étant sans mainteneur actif depuis 2022, cette PR pourra rester sans réponse ; elle n'en est pas moins publique et reproductible. Les CVE concernées étant déjà publiées, la PR ne divulgue aucune faille nouvelle : elle fournit les correctifs manquants.
 
