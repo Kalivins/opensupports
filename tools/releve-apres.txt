@@ -1,0 +1,20 @@
+=== Sondes OpenSupports — 2026-08-08T20:27:28Z — http://localhost:8085
+session staff : userId=1
+tickets crees : 2
+
+--- SONDE 1  CVE-2025-10692  injection SQL  POST /staff/get-new-tickets
+departmentId=999999            -> 0 ticket(s)
+departmentId=999999 OR 1=1     -> 0 ticket(s)
+RESULTAT: CORRIGE (la valeur est liee comme une donnee)
+
+--- SONDE 2  CVE-2023-48031  televersement  POST /ticket/create
+reponse   : {"status":"fail","message":"INVALID_FILE","data":null}
+fichier   : NULL
+RESULTAT: CORRIGE (le televersement est refuse)
+
+--- SONDE 3  CVE-2025-10695  SSRF  POST /system/test-smtp (anonyme)
+port interne ouvert (3306) : {"status":"fail","message":"NO_PERMISSION","data":null}
+port interne ferme  (9999) : {"status":"fail","message":"NO_PERMISSION","data":null}
+RESULTAT: CORRIGE (endpoint ferme aux anonymes une fois l'installation faite)
+
+=== fin des sondes
